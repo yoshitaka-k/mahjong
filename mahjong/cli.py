@@ -1,8 +1,9 @@
 from mahjong.setting import _NUM_OF_PLAYER
 from mahjong.setting import _INIT_SCORE
-import random
-import libs
-import pkgs
+from mahjong.setting import _COLOR
+import random, libs, readline
+import modules
+from modules import console
 
 
 # 変数
@@ -12,6 +13,7 @@ _CHIICHA_P = 0
 
 _MAHJONG = None
 
+# プレイヤー
 _PLAYER1 = None
 _PLAYER2 = None
 _PLAYER3 = None
@@ -29,17 +31,36 @@ def run_player(current):
         hai = globals()['_PLAYER'+str(current)].pop(r)
         globals()['_PLAYER'+str(current)].set_kawa(hai)
 
-        print('# PLAYER'+str(current)+' 捨牌: '+hai)
-        print('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
+        console.system('# PLAYER'+str(current)+' 捨牌: '+hai)
+        console.system('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
 
     # プレイヤー処理
     else:
-        print('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
+        console.system('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
+
+        def completer(text, state):
+            # 現在の手牌（tehai）から、入力途中の文字列に一致するものを候補にする
+            options = [t for t in sorted(set(tehai)) if t.startswith(text)]
+            if state < len(options):
+                return options[state]
+            else:
+                return None
+
+        # readlineのタブ補完を設定（Macのlibeditにも対応）
+        if readline.__doc__ and 'libedit' in readline.__doc__:
+            readline.parse_and_bind("bind ^I rl_complete")
+        else:
+            readline.parse_and_bind("tab: complete")
+        readline.set_completer(completer)
+
+        # ツモ切り用の牌（tehaiの最後の要素）を参照だけしておく
+        # ※ pop() を呼ぶと実際に手牌から消えてバグの元になるため
+        default_hai = tehai[-1]
 
         # 捨て牌選択
         value = ''
         while (value in tehai) == False:
-            value = input('$ Enter an Hai: ')
+            value = console.prompt(f'$ Enter an Hai (Default: {default_hai}): ', 'white')
 
             # 空エンターツモ切り
             if value == '':
@@ -47,12 +68,14 @@ def run_player(current):
                 _PLAYER1.set_kawa(hai)
                 break
 
+        readline.set_completer(None)
+
         if value != '':
             hai = _PLAYER1.pop(tehai.index(value))
             _PLAYER1.set_kawa(hai)
 
-        print('# PLAYER'+str(current)+' 捨牌: '+hai)
-        print('# PLAYER'+str(current)+' 河: '+str(_PLAYER1.get_kawa()))
+        console.system('# PLAYER'+str(current)+' 捨牌: '+hai)
+        console.system('# PLAYER'+str(current)+' 河: '+str(_PLAYER1.get_kawa()))
 
     return hai
 
@@ -102,31 +125,30 @@ def run():
                 draw_hai = _MAHJONG.draw()
 
 
-            print('# TURN: '+str(_TURN)+' / This PLAYER: '+str(current))
-            print('# ヤマ牌: '+str(len(_MAHJONG.get_yama()))+' / ドラ表示牌: '+str(_MAHJONG.get_dora()))
-
             score = f'{globals()['_PLAYER'+str(current)].get_score():,}'
-            print('# PLAYER'+str(current)+' 点数: '+str(score))
-            print('------------------------------')
+            console.turn_info(_TURN, current, len(_MAHJONG.get_yama()), _MAHJONG.get_dora(), score)
+
+            console.system('------------------------------')
 
             if _TURN > 1:
-                print('# ツモ: '+str(draw_hai))
+                console.tumo(draw_hai)
+
                 if draw_hai is None:
-                    print('流局しました。')
+                    console.system('流局しました。')
                     return
                 else:
                     globals()['_PLAYER'+str(current)].set_hai(draw_hai)
 
             tehai = globals()['_PLAYER'+str(current)].get_tehai()
-            print('# PLAYER'+str(current)+' 配牌: '+str(tehai))
+            console.tehai(current, tehai)
 
             # 手牌確認
-            mentsu_list = pkgs.check_mentsu(tehai)
-            mentsu_num = pkgs.number_of_mentsu(mentsu_list)
+            mentsu_list = modules.check_mentsu(tehai)
+            mentsu_num = modules.number_of_mentsu(mentsu_list)
 
-            print('mentsu num: '+str(mentsu_num))
+            console.debug('mentsu num: '+str(mentsu_num))
             if mentsu_num == 5:
-                print('メンゼンツモ！')
+                console.alert('メンゼンツモ！')
 
 
             # プレイヤー処理
@@ -155,10 +177,10 @@ def run():
                 if current > _NUM_OF_PLAYER:
                     current = 1
 
-            print('------------------------------')
+            console.system('------------------------------')
 
     except KeyboardInterrupt:
-        print('入力中断')
+        console.error('\n入力中断')
 
 
 # ゲーム準備
@@ -183,6 +205,7 @@ def setup():
 
     # ドラ
     _MAHJONG.set_dora()
+    console.dora(str(_MAHJONG.get_dora()))
 
     # ターン数
     _TURN = 0
@@ -204,7 +227,6 @@ def init():
     dice = _MAHJONG.dice()
 
     dice_player = _MAHJONG.chicha(dice)
-    print('# サイ振り: PLAYER'+str(dice_player))
 
     # 起家決め
     dice = _MAHJONG.dice()
@@ -216,13 +238,13 @@ def init():
         c = c - _NUM_OF_PLAYER
     _CHIICHA_P = c
 
-    print('# 起家: PLAYER'+str(_CHIICHA_P))
+    console.chicha('PLAYER'+str(_CHIICHA_P))
 
 
 # 処理開始
 def main():
-    print('==============================')
-    print('# プレイ人数: '+str(_NUM_OF_PLAYER) +'人')
+    console.system('==============================')
+    console.num_player(str(_NUM_OF_PLAYER) +'人')
 
     # 初期化
     init()
@@ -230,10 +252,7 @@ def main():
     # ゲーム準備
     setup()
 
-    print('# ドラ: '+str(_MAHJONG.get_dora()))
-    # print('# PLAYER1 配牌: '+str(_PLAYER1.get_tehai()))
-
-    print('==============================')
+    console.system('==============================')
 
     # ゲーム処理
     run()

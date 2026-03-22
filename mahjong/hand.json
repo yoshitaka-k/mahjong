@@ -1,0 +1,362 @@
+{
+    "concealed_self_draw": {
+        "han": 1,
+        "call": 0,
+        "name": "門前自摸",
+        "kana": "メンゼンツモ",
+        "english": "Concealed Self-Draw",
+        "rule": "official"
+    },
+    "reach": {
+        "han": 1,
+        "call": 0,
+        "name": "立直",
+        "kana": "リーチ",
+        "english": "Reach",
+        "rule": "official"
+    },
+    "first_turn_win": {
+        "han": 1,
+        "call": 0,
+        "name": "一発",
+        "kana": "イッパツ",
+        "english": "First Turn Win",
+        "rule": "official"
+    },
+    "all_simples": {
+        "han": 1,
+        "call": 1,
+        "name": "断ヤオ九",
+        "kana": "タンヤオ",
+        "english": "All Simples",
+        "rule": "official"
+    },
+    "all_runs": {
+        "han": 1,
+        "call": 0,
+        "name": "平和",
+        "kana": "ピンフ",
+        "english": "All Runs",
+        "rule": "official"
+    },
+    "double-run": {
+        "han": 1,
+        "call": 0,
+        "name": "一盃口",
+        "kana": "イーペイコー",
+        "english": "Double-Run",
+        "rule": "official"
+    },
+    "dragons": {
+        "han": 1,
+        "call": 1,
+        "name": "役牌（三元牌）",
+        "kana": "ヤクハイ（サンゲンハイ）",
+        "english": "Dragons",
+        "rule": "official"
+    },
+    "value_tiles": {
+        "han": 1,
+        "call": 1,
+        "name": "役牌（場風）",
+        "kana": "ヤクハイ（ばかぜ）",
+        "english": "Value Tiles",
+        "rule": "official"
+    },
+    "add_a_quad": {
+        "han": 1,
+        "call": 1,
+        "name": "搶槓",
+        "kana": "チャンカン",
+        "english": "Add-A-Quad",
+        "rule": "official"
+    },
+    "kings_tile_draw": {
+        "han": 1,
+        "call": 1,
+        "name": "嶺上開花",
+        "kana": "リンシャンカイホウ",
+        "english": "King's Tile Draw",
+        "rule": "official"
+    },
+    "final_tile_win": {
+        "han": 1,
+        "call": 1,
+        "name": "海底摸月",
+        "kana": "ハイテイラオユエ",
+        "english": "Final Tile Win",
+        "rule": "official"
+    },
+    "last_tile_win": {
+        "han": 1,
+        "call": 1,
+        "name": "河底撈魚",
+        "kana": "ホウテイラオユイ",
+        "english": "Last Tile Win",
+        "rule": "official"
+    },
+    "double_reach": {
+        "han": 1,
+        "call": 0,
+        "name": "二重立直",
+        "kana": "ダブルリーチ",
+        "english": "Double Reach",
+        "rule": "official"
+    },
+    "seven_pairs": {
+        "han": 2,
+        "call": 0,
+        "name": "七対子",
+        "kana": "チートイツ",
+        "english": "Seven Pairs",
+        "rule": "official"
+    },
+    "double_wind_tiles": {
+        "han": 2,
+        "call": 2,
+        "name": "連風牌",
+        "kana": "レンプウハイ",
+        "english": "Double Wind Tiles",
+        "rule": "official"
+    },
+    "all_triples": {
+        "han": 2,
+        "call": 2,
+        "name": "対々和",
+        "kana": "トイトイ",
+        "english": "All Triples",
+        "rule": "official"
+    },
+    "three_concealed_triples": {
+        "han": 2,
+        "call": 2,
+        "name": "三暗刻",
+        "kana": "サンアンコウ",
+        "english": "Three Concealed Triples",
+        "rule": "official"
+    },
+    "three_color_triples": {
+        "han": 2,
+        "call": 2,
+        "name": "三色同刻",
+        "kana": "サンショクドウコウ",
+        "english": "Three Color Triples",
+        "rule": "official"
+    },
+    "three_color_runs": {
+        "han": 2,
+        "call": 1,
+        "name": "三色同順",
+        "kana": "サンショクドウジュン",
+        "english": "Three Color Runs",
+        "rule": "official"
+    },
+    "all_terminals_and_honors": {
+        "han": 2,
+        "call": 2,
+        "name": "混老頭",
+        "kana": "ホンロウトウ",
+        "english": "All terminals and honors",
+        "rule": "official"
+    },
+    "full_straight": {
+        "han": 2,
+        "call": 1,
+        "name": "一気通貫",
+        "kana": "イッキツウカン",
+        "english": "Full straight",
+        "rule": "official"
+    },
+    "mixed_outside_hand": {
+        "han": 2,
+        "call": 1,
+        "name": "混全帯么九",
+        "kana": "チャンタ",
+        "english": "Mixed outside hand",
+        "rule": "official"
+    },
+    "little_dragons": {
+        "han": 2,
+        "call": 2,
+        "name": "小三元",
+        "kana": "ショウサンゲン",
+        "english": "Little Dragons",
+        "rule": "official"
+    },
+    "three_quads": {
+        "han": 2,
+        "call": 2,
+        "name": "三槓子",
+        "kana": "サンカンツ",
+        "english": "Three Quads",
+        "rule": "official"
+    },
+    "half_flush": {
+        "han": 3,
+        "call": 2,
+        "name": "混一色",
+        "kana": "ホンイーソー",
+        "english": "Half Flush",
+        "rule": "official"
+    },
+    "pure_outside_hand": {
+        "han": 3,
+        "call": 2,
+        "name": "純全帯么九",
+        "kana": "ジュンチャン",
+        "english": "Pure Outside Hand",
+        "rule": "official"
+    },
+    "two_double_runs": {
+        "han": 3,
+        "call": 0,
+        "name": "ニ盃口",
+        "kana": "リャンペイコー",
+        "english": "Two Double Runs",
+        "rule": "official"
+    },
+    "All_terminal_and_honor_discards": {
+        "han": 5,
+        "call": 5,
+        "name": "流し満貫",
+        "kana": "ナガシマンガン",
+        "english": "All terminal and honor discards",
+        "rule": "local"
+    },
+    "full_flush": {
+        "han": 6,
+        "call": 5,
+        "name": "清一色",
+        "kana": "チンイーソー",
+        "english": "Full Flush",
+        "rule": "official"
+    },
+    "blessing_of_heaven": {
+        "han": 13,
+        "call": 0,
+        "name": "天和",
+        "kana": "テンホー",
+        "english": "Blessing of Heaven",
+        "rule": "official"
+    },
+    "blessing_of_earth": {
+        "han": 13,
+        "call": 0,
+        "name": "地和",
+        "kana": "チーホー",
+        "english": "Blessing of Earth",
+        "rule": "official"
+    },
+    "blessing_of_man": {
+        "han": 13,
+        "call": 0,
+        "name": "人和",
+        "kana": "レンホー",
+        "english": "Blessing of Man",
+        "rule": "local"
+    },
+    "all_green": {
+        "han": 13,
+        "call": 0,
+        "name": "緑一色",
+        "kana": "リューイーソー",
+        "english": "All Green",
+        "rule": "official"
+    },
+    "big_dragons": {
+        "han": 13,
+        "call": 0,
+        "name": "大三元",
+        "kana": "ダイサンゲン",
+        "english": "Big Dragons",
+        "rule": "official"
+    },
+    "little_four_winds": {
+        "han": 13,
+        "call": 0,
+        "name": "小四喜",
+        "kana": "ショウスーシー",
+        "english": "Little Four Winds",
+        "rule": "official"
+    },
+    "all_honors": {
+        "han": 13,
+        "call": 0,
+        "name": "字一色",
+        "kana": "ツーイーソー",
+        "english": "All Honors",
+        "rule": "official"
+    },
+    "thirteen_orphans": {
+        "han": 13,
+        "call": 0,
+        "name": "国士無双",
+        "kana": "コクシムソウ",
+        "english": "Thirteen Orphans",
+        "rule": "official"
+    },
+    "nine_gates": {
+        "han": 13,
+        "call": 0,
+        "name": "九蓮宝燈",
+        "kana": "チューレンポートウ",
+        "english": "Nine Gates",
+        "rule": "official"
+    },
+    "four_concealed_triples": {
+        "han": 13,
+        "call": 0,
+        "name": "四暗刻",
+        "kana": "スーアンコウ",
+        "english": "Four concealed Triples",
+        "rule": "official"
+    },
+    "all_terminals": {
+        "han": 13,
+        "call": 0,
+        "name": "清老頭",
+        "kana": "チンロウトウ",
+        "english": "All terminals",
+        "rule": "official"
+    },
+    "four_quads": {
+        "han": 13,
+        "call": 0,
+        "name": "四槓子",
+        "kana": "スーカンツ",
+        "english": "Four Quads",
+        "rule": "official"
+    },
+    "four_concealed_triples_single": {
+        "han": 13,
+        "call": 0,
+        "name": "四暗刻単騎",
+        "kana": "スーアンコウタンキ",
+        "english": "Four Concealed Triplets - Single Wait",
+        "rule": "official"
+    },
+    "big_four_winds": {
+        "han": 26,
+        "call": 0,
+        "name": "大四喜",
+        "kana": "ダイスーシー",
+        "english": "Big Four Winds",
+        "rule": "official"
+    },
+    "heavens_door": {
+        "han": 26,
+        "call": 0,
+        "name": "純正九蓮宝燈",
+        "kana": "ジュンセイチューレンポートウ",
+        "english": "Heaven's Door",
+        "rule": "official"
+    },
+    "thirteen_orphans_thirteen_wait": {
+        "han": 26,
+        "call": 0,
+        "name": "国士無双十三面待ち",
+        "kana": "コクシムソウジュウサンメンマチ",
+        "english": "Thirteen Orphans 13-wait",
+        "rule": "official"
+    }
+}

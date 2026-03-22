@@ -1,6 +1,7 @@
 import re
 import collections
-from pkgs.tehai_split import tehai_split
+from .tehai_split import tehai_split
+from modules import console
 
 
 # 面子確認
@@ -14,9 +15,9 @@ def check_mentsu(tehai):
     kotu_list  = __check_kotu(split_hai)
     juntu_list = __check_juntu(split_hai)
 
-    print('# 雀頭: '+str(janto_list))
-    print('# 刻子: '+str(kotu_list))
-    print('# 順子: '+str(juntu_list))
+    console.janto(janto_list)
+    console.kotu(kotu_list)
+    console.juntu(juntu_list)
 
     result.append(janto_list)
     result.append(kotu_list)
@@ -144,6 +145,6 @@ def __check_juntu(split_hai):
                 juntu_list.append(tmp_list)
 
         except IndexError:
-            print('配列終わり')
+            console.error('配列終わり')
 
     return juntu_list

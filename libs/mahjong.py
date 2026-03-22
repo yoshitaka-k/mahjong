@@ -1,4 +1,6 @@
 from mahjong.setting import _NUM_OF_PLAYER
+from mahjong.setting import _COLOR
+from modules import console
 import random
 
 
@@ -26,7 +28,7 @@ class Mahjong:
 
     # サイ振り・起家決め
     def chicha(self, dice):
-        print('# サイの目: '+str(dice))
+        console.dice(dice)
 
         j = 0
         for i in range(1, (dice+1)):
@@ -35,6 +37,7 @@ class Mahjong:
             while j > _NUM_OF_PLAYER:
                 j = j - _NUM_OF_PLAYER
 
+        console.dice_role('PLAYER'+str(j))
         return j
 
 
@@ -102,7 +105,7 @@ class Mahjong:
     def check_pon(self, current, tehai, hai):
         if tehai.count(hai) == 2:
             if current == 1:
-                value = input('ポンしますか？[y/N]: ')
+                value = console.prompt('ポンしますか？[y/N]: ', 'red')
                 if value == '' or value == 'n' or value == 'N':
                     return False
                 else:
@@ -120,7 +123,7 @@ class Mahjong:
     def check_kan(self, current, tehai, hai):
         if tehai.count(hai) == 3:
             if current == 1:
-                value = input('カンしますか？[y/N]: ')
+                value = console.prompt('カンしますか？[y/N]: ', 'red')
                 if value == '' or value == 'n' or value == 'N':
                     return False
                 else:
