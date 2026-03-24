@@ -16,10 +16,6 @@ def check_mentsu(tehai):
     kotu_list  = __check_kotu(split_hai)
     juntu_list = __check_juntu(split_hai)
 
-    console.janto(janto_list)
-    console.kotu(kotu_list)
-    console.juntu(juntu_list)
-
     result.append(janto_list)
     result.append(kotu_list)
     result.append(juntu_list)

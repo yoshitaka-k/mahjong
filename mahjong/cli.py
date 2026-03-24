@@ -31,12 +31,12 @@ def run_player(current):
         hai = globals()['_PLAYER'+str(current)].pop(r)
         globals()['_PLAYER'+str(current)].set_kawa(hai)
 
-        console.system('# PLAYER'+str(current)+' 捨牌: '+hai)
-        console.system('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
+        console.drop_hai(current, hai)
+        console.kawa(current, _PLAYERS[current].get_kawa())
 
     # プレイヤー処理
     else:
-        console.system('# PLAYER'+str(current)+' 河: '+str(globals()['_PLAYER'+str(current)].get_kawa()))
+        console.kawa(current, _PLAYERS[current].get_kawa())
 
         def completer(text, state):
             # 現在の手牌（tehai）から、入力途中の文字列に一致するものを候補にする
@@ -73,8 +73,8 @@ def run_player(current):
             hai = _PLAYER1.pop(tehai.index(value))
             _PLAYER1.set_kawa(hai)
 
-        console.system('# PLAYER'+str(current)+' 捨牌: '+hai)
-        console.system('# PLAYER'+str(current)+' 河: '+str(_PLAYER1.get_kawa()))
+        console.drop_hai(current, hai)
+        console.kawa(current, _PLAYERS[0].get_kawa())
 
     return hai
 
@@ -130,7 +130,7 @@ def run():
             console.system('------------------------------')
 
             if _TURN > 1:
-                console.tumo(draw_hai)
+                console.tumo(current, draw_hai)
 
                 if draw_hai is None:
                     console.system('流局しました。')
@@ -145,10 +145,15 @@ def run():
             mentsu_list = modules.check_mentsu(tehai)
             mentsu_num = modules.number_of_mentsu(mentsu_list)
 
+            console.janto(current, mentsu_list[0])
+            console.kotu(current, mentsu_list[1])
+            console.juntu(current, mentsu_list[2])
+
+            console.furo(current, _PLAYERS[current].get_meld())
+
             console.debug('mentsu num: '+str(mentsu_num))
             if mentsu_num == 5:
                 console.alert('メンゼンツモ！')
-
 
             # プレイヤー処理
             sutehai = run_player(current)
@@ -237,7 +242,7 @@ def init():
         c = c - _NUM_OF_PLAYER
     _CHIICHA_P = c
 
-    console.chicha('PLAYER'+str(_CHIICHA_P))
+    console.chicha(_CHIICHA_P)
 
 
 def main():
