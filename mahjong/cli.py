@@ -1,9 +1,11 @@
 from mahjong.setting import _NUM_OF_PLAYER
 from mahjong.setting import _INIT_SCORE
 from mahjong.setting import _COLOR
-import random, libs, readline
+import libs
 import modules
 from modules import console
+from modules.player_cpu import run_cpu_turn
+from modules.player_human import run_human_turn
 
 
 # 変数
@@ -19,67 +21,12 @@ _PLAYERS = [None, None, None, None]
 
 def run_player(current):
     """プレイヤー処理"""
-    tehai = _PLAYERS[current].get_tehai()
+    player = _PLAYERS[current]
 
-    # CPU処理
     if current != 0:
-        # とりあえず適当に切り
-        r = random.randint(0, len(tehai)-1)
-        hai = _PLAYERS[current].pop(r)
-        _PLAYERS[current].set_kawa(hai)
+        return run_cpu_turn(current, player, console)
 
-        console.drop_hai(current, hai)
-        console.kawa(current, _PLAYERS[current].get_kawa())
-
-    # プレイヤー処理
-    else:
-        console.kawa(current, _PLAYERS[current].get_kawa())
-
-        def completer(text, state):
-            # 現在の手牌（tehai）から、入力途中の文字列に一致するものを候補にする
-            options = [t for t in sorted(set(tehai)) if t.startswith(text)]
-            if state < len(options):
-                return options[state]
-            else:
-                return None
-
-        # readlineのタブ補完を設定（Macのlibeditにも対応）
-        if readline.__doc__ and 'libedit' in readline.__doc__:
-            readline.parse_and_bind("bind ^I rl_complete")
-        else:
-            readline.parse_and_bind("tab: complete")
-        readline.set_completer(completer)
-
-        # ツモ切り用の牌（tehaiの最後の要素）を参照
-        default_hai = tehai[-1]
-
-        # 捨て牌選択
-        value = ''
-        while (value in tehai) == False:
-            value = console.prompt(f'$ Enter an Hai (Default: {default_hai}) >> ', 'white')
-
-            # 空エンターツモ切り
-            if value == '':
-                hai = _PLAYERS[current].pop(len(tehai)-1)
-                _PLAYERS[current].set_kawa(hai)
-                break
-
-            else:
-                try:
-                    tehai.index(value)
-                except ValueError:
-                    console.error('入力が正しくありません。')
-
-        readline.set_completer(None)
-
-        if value != '':
-            hai = _PLAYERS[1].pop(tehai.index(value))
-            _PLAYERS[1].set_kawa(hai)
-
-        console.drop_hai(current, hai)
-        console.kawa(current, _PLAYERS[0].get_kawa())
-
-    return hai
+    return run_human_turn(current, player, console)
 
 
 def haipai():
