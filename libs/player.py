@@ -2,14 +2,16 @@ import re
 
 
 class Player:
+    """プレイヤークラス"""
+
     __score__ = 0
     __tehai__ = []
     __kawa__ = []
     __meld__ = []
 
 
-    # 初期化
     def __init__(self):
+        """初期化"""
         self.__score__ = 0
         self.__tehai__ = []
         self.__kawa__ = []
@@ -18,18 +20,19 @@ class Player:
         ]
 
 
-    # スコア設定
     def set_score(self, score):
+        """スコア設定"""
         self.__score__ = score
 
 
     # スコア取得
     def get_score(self):
+        """スコア取得"""
         return self.__score__
 
 
-    # 牌追加
     def set_hai(self, hai):
+        """牌追加"""
         if type(hai) is str:
             self.__tehai__.append(hai)
         elif type(hai) is list:
@@ -37,44 +40,45 @@ class Player:
 
 
 
-    # 牌取得
     def get_tehai(self, index=None):
+        """牌取得"""
         if index is None:
             return self.__tehai__
         else:
             return self.__tehai__[index]
 
 
-    # 捨牌
     def pop(self, index):
+        """捨牌"""
         return self.__tehai__.pop(index)
 
 
-    # 理牌
     def sort(self):
+        """理牌"""
         pass
 
 
-    # 河初期化
     def init_kawa(self):
+        """河初期化"""
         self.__kawa__ = []
 
 
-    # 河追加
     def set_kawa(self, hai):
+        """河追加"""
         if type(hai) is str:
             self.__kawa__.append(hai)
         elif type(hai) is list:
             self.__kawa__.extend(hai)
 
 
-    # 河取得
     def get_kawa(self):
+        """河取得"""
         return self.__kawa__
 
 
-    # 副露
     def set_meld(self, type, hai):
+        """副露設定"""
+    
         # ポン
         if type == 'p':
             index = [i for i, x in enumerate(self.__tehai__) if x == hai]
@@ -89,9 +93,10 @@ class Player:
             index = [i for i, x in enumerate(self.__tehai__) if x == hai]
             pass
 
+        """副露取得"""
 
-    # 理牌
     def repai(self):
+        """理牌"""
         tehai = []
         m = []
         p = []

@@ -2,8 +2,9 @@ from .tehai_split import tehai_split
 import collections
 from modules import console
 
-# 対子確認
 def toitsu(tehai):
+    """対子確認"""
+
     tehai_copy = tehai.copy()
     split_hai =  tehai_split(tehai_copy)
     toitsu_list = __check_toitsu(split_hai)
@@ -12,8 +13,9 @@ def toitsu(tehai):
 
     return toitsu_list
 
-# 対子確認処理
 def __check_toitsu(split_hai):
+    """対子確認処理"""
+
     result = []
 
     for i in split_hai:

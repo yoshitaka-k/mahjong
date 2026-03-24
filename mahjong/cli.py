@@ -20,9 +20,9 @@ _PLAYER3 = None
 _PLAYER4 = None
 
 
-# プレイヤー処理
 def run_player(current):
     tehai = globals()['_PLAYER'+str(current)].get_tehai()
+    """プレイヤー処理"""
 
     # CPU処理
     if current != 1:
@@ -53,8 +53,7 @@ def run_player(current):
             readline.parse_and_bind("tab: complete")
         readline.set_completer(completer)
 
-        # ツモ切り用の牌（tehaiの最後の要素）を参照だけしておく
-        # ※ pop() を呼ぶと実際に手牌から消えてバグの元になるため
+        # ツモ切り用の牌（tehaiの最後の要素）を参照
         default_hai = tehai[-1]
 
         # 捨て牌選択
@@ -80,8 +79,8 @@ def run_player(current):
     return hai
 
 
-# 配牌
 def haipai():
+    """配牌"""
     yama = _MAHJONG.get_yama()
 
     # 取る順番
@@ -107,8 +106,8 @@ def haipai():
             globals()['_PLAYER'+str(p)].set_hai(yama.pop(0))
 
 
-# ゲーム処理
 def run():
+    """ゲーム処理"""
     global _MAHJONG, _TURN
 
     current = _CHIICHA_P
@@ -183,8 +182,8 @@ def run():
         console.error('\n入力中断')
 
 
-# ゲーム準備
 def setup():
+    """ゲーム準備"""
     global _MAHJONG, _TURN
 
     # ヤマ積む
@@ -211,8 +210,8 @@ def setup():
     _TURN = 0
 
 
-# 初期化
 def init():
+    """初期化"""
     global _MAHJONG, _CHIICHA_P
 
     _MAHJONG = libs.Mahjong()
@@ -241,8 +240,8 @@ def init():
     console.chicha('PLAYER'+str(_CHIICHA_P))
 
 
-# 処理開始
 def main():
+    """処理開始"""
     console.system('==============================')
     console.num_player(str(_NUM_OF_PLAYER) +'人')
 

@@ -5,20 +5,22 @@ import random
 
 
 class Mahjong:
+    """麻雀クラス"""
+
     __yama__ = []
     __wanpai__ = []
     __dora__ = []
 
 
-    # 初期化
     def __init__(self):
+        """初期化"""
         __yama__ = []
         __wanpai__ = []
         __dora__ = []
 
 
-    # サイ振り
     def dice(self):
+        """サイ振り"""
         dice = [
             random.randrange(1, 7),
             random.randrange(1, 7)
@@ -26,8 +28,8 @@ class Mahjong:
         return sum(dice)
 
 
-    # サイ振り・起家決め
     def chicha(self, dice):
+        """サイ振り・起家決め"""
         console.dice(dice)
 
         j = 0
@@ -41,8 +43,8 @@ class Mahjong:
         return j
 
 
-    # 山積み
     def init_yama(self):
+        """山積み"""
         yama = []
 
         for i in range(9):
@@ -65,34 +67,34 @@ class Mahjong:
         self.__yama__ = yama
 
 
-    # 王牌
     def init_wanpai(self):
+        """王牌"""
         for i in range(14):
             self.__wanpai__.append(self.__yama__.pop(0))
 
 
-    # ヤマ取得
     def get_yama(self):
+        """ヤマ取得"""
         return self.__yama__
 
 
-    # 王牌
     def get_wanpai(self):
+        """王牌取得"""
         return self.__wanpai__
 
 
-    # ドラ表示牌設定
     def set_dora(self):
+        """ドラ表示牌設定"""
         self.__dora__ = self.__wanpai__.pop(0)
 
 
-    # ドラ表示牌設定
     def get_dora(self):
+        """ドラ表示牌取得"""
         return self.__dora__
 
 
-    # ツモ
     def draw(self):
+        """ツモ"""
         hai = None
 
         if len(self.__yama__) > 0:
@@ -101,8 +103,8 @@ class Mahjong:
         return hai
 
 
-    # ポン確認
     def check_pon(self, current, tehai, hai):
+        """ポン確認"""
         if tehai.count(hai) == 2:
             if current == 1:
                 value = console.prompt('ポンしますか？[y/N]: ', 'red')
@@ -114,13 +116,13 @@ class Mahjong:
                 pass
 
 
-    # チー確認
     def check_chii(self, current, tehai, hai):
+        """チー確認"""
         pass
 
 
-    # カン確認
     def check_kan(self, current, tehai, hai):
+        """カン確認"""
         if tehai.count(hai) == 3:
             if current == 1:
                 value = console.prompt('カンしますか？[y/N]: ', 'red')

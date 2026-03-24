@@ -4,8 +4,9 @@ from .tehai_split import tehai_split
 from modules import console
 
 
-# 面子確認
 def check_mentsu(tehai):
+    """面子確認"""
+
     result = []
     tehai_copy = tehai.copy()
 
@@ -26,8 +27,9 @@ def check_mentsu(tehai):
     return result
 
 
-# 面子数
 def number_of_mentsu(mentsu_list):
+    """面子数"""
+
     cnt = 0
     janto, kotu, juntu = mentsu_list
 
@@ -52,8 +54,9 @@ def number_of_mentsu(mentsu_list):
     return cnt
 
 
-# 雀頭確認
 def __check_janto(split_hai):
+    """雀頭確認"""
+
     result = []
 
     for i in split_hai:
@@ -67,8 +70,9 @@ def __check_janto(split_hai):
     return result
 
 
-# 刻子確認
 def __check_kotu(split_hai):
+    """刻子確認"""
+
     result = []
 
     for i in split_hai:
@@ -82,8 +86,9 @@ def __check_kotu(split_hai):
     return result
 
 
-# 槓子確認
 def __check_kantu(split_hai):
+    """槓子確認"""
+
     result = []
 
     for i in split_hai:
@@ -97,8 +102,9 @@ def __check_kantu(split_hai):
     return result
 
 
-# 順子確認
 def __check_juntu(split_hai):
+    """順子確認"""
+
     # 字牌除去
     del split_hai[3:]
 
