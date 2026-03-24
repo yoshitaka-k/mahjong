@@ -7,7 +7,6 @@ from modules import console
 
 class Mahjong:
     """麻雀クラス"""
-
     __yama__ = []
     __wanpai__ = []
     __dora__ = []
@@ -20,7 +19,7 @@ class Mahjong:
         __dora__ = []
 
 
-    def dice(self):
+    def dice_role(self):
         """サイ振り"""
         dice = [
             random.randrange(1, 7),
@@ -29,19 +28,39 @@ class Mahjong:
         return sum(dice)
 
 
-    def chicha(self, dice):
+    def init_temp_chicha(self):
+        """仮起家決め"""
+        temp_player = random.randrange(0, _NUM_OF_PLAYER)
+        console.temp_chicha(temp_player)
+
+        return temp_player
+
+
+    def init_chicha(self, temp_player):
         """サイ振り・起家決め"""
-        console.dice(dice)
+        dice = self.dice_role()
 
-        j = 0
-        for i in range(0, (dice)):
-            j = i
+        chicha_player = temp_player
+        for i in range(0, (dice-1)):
+            chicha_player = chicha_player + 1
 
-            while j >= _NUM_OF_PLAYER:
-                j = j - _NUM_OF_PLAYER
+            while chicha_player >= _NUM_OF_PLAYER:
+                chicha_player = chicha_player - _NUM_OF_PLAYER
 
-        console.dice_role(j)
-        return j
+        console.dice_role(temp_player, dice, chicha_player)
+        return chicha_player
+
+
+    def init_winds(self, chicha_p, num_of_player):
+        """自風の割り当て"""
+        player_winds = [''] * num_of_player
+        winds = ['E', 'S', 'W', 'N']
+
+        for i in range(num_of_player):
+            wind_idx = (i - chicha_p) % num_of_player
+            player_winds[i] = winds[wind_idx]
+
+        return player_winds
 
 
     def init_yama(self):

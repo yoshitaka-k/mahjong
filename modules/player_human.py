@@ -1,11 +1,8 @@
 import readline
 
 
-def run_human_turn(current, player, console):
-    """ユーザーの打牌処理"""
-    tehai = player.get_tehai()
-    console.kawa(current, player.get_kawa())
-
+def _set_readline(tehai):
+    """readlineの設定"""
     def completer(text, state):
         # 現在の手牌から、入力途中の文字列に一致する候補を返す
         options = [t for t in sorted(set(tehai)) if t.startswith(text)]
@@ -20,11 +17,17 @@ def run_human_turn(current, player, console):
         readline.parse_and_bind("tab: complete")
     readline.set_completer(completer)
 
-    default_hai = tehai[-1]
+
+def run_human_turn(current, player, console):
+    """ユーザーの打牌処理"""
+    tehai = player.get_tehai()
+    console.kawa(current, player.get_kawa())
+
+    _set_readline(tehai)
 
     value = ''
     while value not in tehai:
-        value = console.prompt(f'$ Enter an Hai (Default: {default_hai}) >> ', 'white')
+        value = console.prompt(f'$ Enter an Hai (Default: {tehai[-1]}) >> ', 'white')
 
         # 空エンターはツモ切り
         if value == '':

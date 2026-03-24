@@ -1,5 +1,6 @@
 from .tehai_split import tehai_split
 
+
 def tatsu(tehai):
     """塔子確認"""
 

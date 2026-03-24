@@ -3,6 +3,7 @@ import re
 __KAZEHAI = ['E','N','W','S']
 __JIHAI = ['hk', 'ht', 'tn']
 
+
 def tehai_split(tehai):
     """手牌を種類別に分ける"""
 

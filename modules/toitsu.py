@@ -2,6 +2,7 @@ from .tehai_split import tehai_split
 import collections
 from modules import console
 
+
 def toitsu(tehai):
     """対子確認"""
 
@@ -12,6 +13,7 @@ def toitsu(tehai):
     console.system('対子: '+str(toitsu_list))
 
     return toitsu_list
+
 
 def __check_toitsu(split_hai):
     """対子確認処理"""

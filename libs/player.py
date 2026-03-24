@@ -5,6 +5,7 @@ class Player:
     """プレイヤークラス"""
 
     __score__ = 0
+    __wind__ = ''
     __tehai__ = []
     __kawa__ = []
     __meld__ = []
@@ -13,11 +14,22 @@ class Player:
     def __init__(self):
         """初期化"""
         self.__score__ = 0
+        self.__wind__ = ''
         self.__tehai__ = []
         self.__kawa__ = []
         self.__meld__ = [
             [], [], [], []
         ]
+
+
+    def set_wind(self, wind):
+        """自風設定"""
+        self.__wind__ = wind
+
+
+    def get_wind(self):
+        """自風取得"""
+        return self.__wind__
 
 
     def set_score(self, score):

@@ -74,11 +74,8 @@ def run():
             if _TURN > 1:
                 draw_hai = _MAHJONG.draw()
 
-            console.debug(_PLAYERS)
-            console.debug('current: '+str(current))
-
             score = f'{_PLAYERS[current].get_score():,}'
-            console.turn_info(_TURN, current, len(_MAHJONG.get_yama()), _MAHJONG.get_dora(), score)
+            console.turn_info(_TURN, current, len(_MAHJONG.get_yama()), _MAHJONG.get_dora(), _PLAYERS[current].get_wind(), score)
 
             console.system('------------------------------')
 
@@ -180,20 +177,19 @@ def init():
         _PLAYERS[i] = libs.Player()
         _PLAYERS[i].set_score(_INIT_SCORE)
 
-    # サイ振り決め
-    dice = _MAHJONG.dice()
+    # 仮起家決め
+    temp_chicha = _MAHJONG.init_temp_chicha()
 
-    dice_player = _MAHJONG.chicha(dice)
+    # サイ振り決め
+    dice_player = _MAHJONG.init_chicha(temp_chicha)
 
     # 起家決め
-    dice = _MAHJONG.dice()
+    _CHIICHA_P = _MAHJONG.init_chicha(dice_player)
 
-    chicha_player = _MAHJONG.chicha(dice)
-
-    chicha_player = chicha_player + dice_player
-    if chicha_player >= _NUM_OF_PLAYER:
-        chicha_player = chicha_player - _NUM_OF_PLAYER
-    _CHIICHA_P = chicha_player
+    # プレイヤーの場風を割り当てる（反時計回り）
+    winds = _MAHJONG.init_winds(_CHIICHA_P, _NUM_OF_PLAYER)
+    for i, w in enumerate(winds):
+        _PLAYERS[i].set_wind(w)
 
     console.chicha(_CHIICHA_P)
 
