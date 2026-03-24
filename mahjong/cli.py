@@ -1,8 +1,10 @@
+import libs
+import modules
+
 from mahjong.setting import _NUM_OF_PLAYER
 from mahjong.setting import _INIT_SCORE
 from mahjong.setting import _COLOR
-import libs
-import modules
+
 from modules import console
 from modules.player_cpu import run_cpu_turn
 from modules.player_human import run_human_turn
@@ -17,7 +19,6 @@ _MAHJONG = None
 
 # プレイヤー
 _PLAYERS = [None, None, None, None]
-
 
 def run_player(current):
     """プレイヤー処理"""

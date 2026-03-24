@@ -1,7 +1,8 @@
+import random
+
 from mahjong.setting import _NUM_OF_PLAYER
 from mahjong.setting import _COLOR
 from modules import console
-import random
 
 
 class Mahjong:
