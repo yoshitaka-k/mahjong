@@ -33,13 +33,13 @@ class Mahjong:
         console.dice(dice)
 
         j = 0
-        for i in range(1, (dice+1)):
+        for i in range(0, (dice)):
             j = i
 
-            while j > _NUM_OF_PLAYER:
+            while j >= _NUM_OF_PLAYER:
                 j = j - _NUM_OF_PLAYER
 
-        console.dice_role('PLAYER'+str(j))
+        console.dice_role(j)
         return j
 
 
@@ -106,8 +106,8 @@ class Mahjong:
     def check_pon(self, current, tehai, hai):
         """ポン確認"""
         if tehai.count(hai) == 2:
-            if current == 1:
-                value = console.prompt('ポンしますか？[y/N]: ', 'red')
+            if current == 0:
+                value = console.prompt('ポンしますか？[y/N] >> ', 'red')
                 if value == '' or value == 'n' or value == 'N':
                     return False
                 else:
@@ -124,8 +124,8 @@ class Mahjong:
     def check_kan(self, current, tehai, hai):
         """カン確認"""
         if tehai.count(hai) == 3:
-            if current == 1:
-                value = console.prompt('カンしますか？[y/N]: ', 'red')
+            if current == 0:
+                value = console.prompt('カンしますか？[y/N] >> ', 'red')
                 if value == '' or value == 'n' or value == 'N':
                     return False
                 else:

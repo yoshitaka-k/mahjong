@@ -76,24 +76,26 @@ class Player:
         return self.__kawa__
 
 
-    def set_meld(self, type, hai):
+    def set_meld(self, meld_type, hai):
         """副露設定"""
     
         # ポン
-        if type == 'p':
+        if meld_type == 'p':
             index = [i for i, x in enumerate(self.__tehai__) if x == hai]
             pass
 
         # チー
-        elif type == 'c':
+        elif meld_type == 'c':
             pass
 
         # カン
-        if type == 'k':
+        elif type == 'k':
             index = [i for i, x in enumerate(self.__tehai__) if x == hai]
             pass
 
+    def get_meld(self):
         """副露取得"""
+        return self.__meld__
 
     def repai(self):
         """理牌"""

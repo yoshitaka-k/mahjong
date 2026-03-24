@@ -14,22 +14,19 @@ _CHIICHA_P = 0
 _MAHJONG = None
 
 # プレイヤー
-_PLAYER1 = None
-_PLAYER2 = None
-_PLAYER3 = None
-_PLAYER4 = None
+_PLAYERS = [None, None, None, None]
 
 
 def run_player(current):
-    tehai = globals()['_PLAYER'+str(current)].get_tehai()
     """プレイヤー処理"""
+    tehai = _PLAYERS[current].get_tehai()
 
     # CPU処理
-    if current != 1:
+    if current != 0:
         # とりあえず適当に切り
         r = random.randint(0, len(tehai)-1)
-        hai = globals()['_PLAYER'+str(current)].pop(r)
-        globals()['_PLAYER'+str(current)].set_kawa(hai)
+        hai = _PLAYERS[current].pop(r)
+        _PLAYERS[current].set_kawa(hai)
 
         console.drop_hai(current, hai)
         console.kawa(current, _PLAYERS[current].get_kawa())
@@ -59,19 +56,25 @@ def run_player(current):
         # 捨て牌選択
         value = ''
         while (value in tehai) == False:
-            value = console.prompt(f'$ Enter an Hai (Default: {default_hai}): ', 'white')
+            value = console.prompt(f'$ Enter an Hai (Default: {default_hai}) >> ', 'white')
 
             # 空エンターツモ切り
             if value == '':
-                hai = _PLAYER1.pop(len(tehai)-1)
-                _PLAYER1.set_kawa(hai)
+                hai = _PLAYERS[current].pop(len(tehai)-1)
+                _PLAYERS[current].set_kawa(hai)
                 break
+
+            else:
+                try:
+                    tehai.index(value)
+                except ValueError:
+                    console.error('入力が正しくありません。')
 
         readline.set_completer(None)
 
         if value != '':
-            hai = _PLAYER1.pop(tehai.index(value))
-            _PLAYER1.set_kawa(hai)
+            hai = _PLAYERS[1].pop(tehai.index(value))
+            _PLAYERS[1].set_kawa(hai)
 
         console.drop_hai(current, hai)
         console.kawa(current, _PLAYERS[0].get_kawa())
@@ -84,26 +87,26 @@ def haipai():
     yama = _MAHJONG.get_yama()
 
     # 取る順番
-    pliyer_list = []
+    player_list = []
     for i in range(_NUM_OF_PLAYER):
         p = _CHIICHA_P + i
         if p > _NUM_OF_PLAYER:
             p = p - _NUM_OF_PLAYER
-        pliyer_list.append(p)
+        player_list.append(p)
 
     # 12枚
     for l in range(3):
-        for p in pliyer_list:
+        for i, p in enumerate(player_list):
             for l in range(4):
-                globals()['_PLAYER'+str(p)].set_hai(yama.pop(0))
+                _PLAYERS[i].set_hai(yama.pop(0))
 
     # 13枚
-    for p in pliyer_list:
-        globals()['_PLAYER'+str(p)].set_hai(yama.pop(0))
+    for i, p in enumerate(player_list):
+        _PLAYERS[i].set_hai(yama.pop(0))
 
         # 14枚
         if p == _CHIICHA_P:
-            globals()['_PLAYER'+str(p)].set_hai(yama.pop(0))
+            _PLAYERS[i].set_hai(yama.pop(0))
 
 
 def run():
@@ -111,7 +114,7 @@ def run():
     global _MAHJONG, _TURN
 
     current = _CHIICHA_P
-    tehai = _PLAYER1.get_tehai()
+    tehai = _PLAYERS[current].get_tehai()
 
     draw_hai = None
 
@@ -123,8 +126,10 @@ def run():
             if _TURN > 1:
                 draw_hai = _MAHJONG.draw()
 
+            console.debug(_PLAYERS)
+            console.debug('current: '+str(current))
 
-            score = f'{globals()['_PLAYER'+str(current)].get_score():,}'
+            score = f'{_PLAYERS[current].get_score():,}'
             console.turn_info(_TURN, current, len(_MAHJONG.get_yama()), _MAHJONG.get_dora(), score)
 
             console.system('------------------------------')
@@ -136,9 +141,10 @@ def run():
                     console.system('流局しました。')
                     return
                 else:
-                    globals()['_PLAYER'+str(current)].set_hai(draw_hai)
+                    _PLAYERS[current].set_hai(draw_hai)
 
-            tehai = globals()['_PLAYER'+str(current)].get_tehai()
+            tehai = _PLAYERS[current].get_tehai()
+
             console.tehai(current, tehai)
 
             # 手牌確認
@@ -157,29 +163,29 @@ def run():
 
             # プレイヤー処理
             sutehai = run_player(current)
-            tehai = globals()['_PLAYER'+str(current)].get_tehai()
+            tehai = _PLAYERS[current].get_tehai()
 
-            globals()['_PLAYER'+str(current)].repai()
+            _PLAYERS[current].repai()
 
             # ポン確認
             if _MAHJONG.check_pon(current, tehai, sutehai):
-                globals()['_PLAYER'+str(current)].set_meld('p', sutehai)
-                current = 1
+                _PLAYERS[current].set_meld('p', sutehai)
+                current = 0
 
             # チー確認
             elif _MAHJONG.check_chii(current, tehai, sutehai):
-                globals()['_PLAYER'+str(current)].set_meld('c', sutehai)
-                current = 1
+                _PLAYERS[current].set_meld('c', sutehai)
+                current = 0
 
             # カン確認
             elif _MAHJONG.check_kan(current, tehai, sutehai):
-                globals()['_PLAYER'+str(current)].set_meld('k', sutehai)
-                current = 1
+                _PLAYERS[current].set_meld('k', sutehai)
+                current = 0
 
             else:
                 current = current + 1
-                if current > _NUM_OF_PLAYER:
-                    current = 1
+                if current >= _NUM_OF_PLAYER:
+                    current = 0
 
             console.system('------------------------------')
 
@@ -200,12 +206,12 @@ def setup():
     # 配牌
     haipai()
 
-    for i in range(_NUM_OF_PLAYER):
+    for i in range(_NUM_OF_PLAYER-1):
         # 河初期化
-        globals()['_PLAYER'+str(i+1)].init_kawa()
+        _PLAYERS[i].init_kawa()
 
         # 理牌
-        globals()['_PLAYER'+str(i+1)].repai()
+        _PLAYERS[i].repai()
 
     # ドラ
     _MAHJONG.set_dora()
@@ -223,9 +229,8 @@ def init():
 
     # プレイヤー
     for i in range(_NUM_OF_PLAYER):
-        globals()['_PLAYER'+str(i+1)] = libs.Player()
-        globals()['_PLAYER'+str(i+1)].set_score(_INIT_SCORE)
-
+        _PLAYERS[i] = libs.Player()
+        _PLAYERS[i].set_score(_INIT_SCORE)
 
     # サイ振り決め
     dice = _MAHJONG.dice()
@@ -235,12 +240,12 @@ def init():
     # 起家決め
     dice = _MAHJONG.dice()
 
-    c = _MAHJONG.chicha(dice)
+    chicha_player = _MAHJONG.chicha(dice)
 
-    c = c + dice_player - 1
-    if c > _NUM_OF_PLAYER:
-        c = c - _NUM_OF_PLAYER
-    _CHIICHA_P = c
+    chicha_player = chicha_player + dice_player
+    if chicha_player >= _NUM_OF_PLAYER:
+        chicha_player = chicha_player - _NUM_OF_PLAYER
+    _CHIICHA_P = chicha_player
 
     console.chicha(_CHIICHA_P)
 
